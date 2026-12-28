@@ -139,6 +139,19 @@
                             </div>
                         </div>
 
+                        <!-- Audio Formats -->
+                        <div class="inputContainer" style="margin: 0 0 1.5em 0;">
+                            <label class="inputLabel inputLabelUnfocused" for="audioFormatSelection">Audio Formats
+                                <span
+                                        style="font-size: 0.85em; font-weight: normal; opacity: 0.6; margin-left: 0.5em;">(Optional
+                                    - the media has at least one track in a selected format)</span></label>
+                            <select id="audioFormatSelection" multiple
+                                style="height: 60px; width: 100%; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; padding: 5px; color: inherit;">
+                                <option value="DolbyAtmos">Dolby Atmos</option>
+                                <option value="DtsX">DTS:X</option>
+                            </select>
+                        </div>
+
                         <!-- Row 5: Includes Tags, Excludes Tags, Studios -->
                         <div style="display: flex; gap: 1.5em; margin-bottom: 1.5em; flex-wrap: wrap;">
                             <div class="inputContainer" style="flex: 1; min-width: 180px; margin: 0;">
@@ -458,6 +471,7 @@
                     $('#userSelection').val([]);
                     $('#librarySelection').val([]);
                     $('#genreSelection').val([]);
+                    $('#audioFormatSelection').val([]);
                     $('#tagSelection').val('');
                     $('#excludeTagSelection').val('');
                     $('#studioSelection').val('');
@@ -489,6 +503,7 @@
                     $('#userSelection').val(rule.UserIds || []);
                     $('#librarySelection').val(rule.LibraryIds || []);
                     $('#genreSelection').val(rule.Genres || []);
+                    $('#audioFormatSelection').val(rule.AudioFormats || []);
                     $('#tagSelection').val((rule.Tags || []).join(', '));
                     $('#excludeTagSelection').val((rule.ExcludeTags || []).join(', '));
                     $('#studioSelection').val((rule.Studios || []).join(', '));
@@ -498,6 +513,8 @@
                     $('#releaseDateEnd').val(cleanDate(rule.ReleaseDateEnd));
                     updateRepeatLabels();
                 };
+
+                var getAudioFormatName = value => $('#audioFormatSelection option[value="' + value + '"]').text() || value;
 
                 var updateUi = () => {
                     var tableBody = $('#rulesTableBody');
@@ -539,6 +556,9 @@
                         }
                         if (rule.Genres && rule.Genres.length > 0) {
                             conds.push("<b>Genres:</b> " + rule.Genres.join(', '));
+                        }
+                        if (rule.AudioFormats && rule.AudioFormats.length > 0) {
+                            conds.push("<b>Audio:</b> " + rule.AudioFormats.map(getAudioFormatName).join(', '));
                         }
                         if (rule.Tags && rule.Tags.length > 0) {
                             conds.push("<b>Includes Tags:</b> " + rule.Tags.join(', '));
@@ -703,6 +723,7 @@
                         Frequency: parseInt($('#ruleFrequency').val() || "100", 10),
                         TargetType: $('#targetTypeSelection').val() || "All",
                         Genres: $('#genreSelection').val() || [],
+                        AudioFormats: $('#audioFormatSelection').val() || [],
                         Tags: parseCommaList($('#tagSelection').val()),
                         ExcludeTags: parseCommaList($('#excludeTagSelection').val()),
                         Studios: parseCommaList($('#studioSelection').val()),

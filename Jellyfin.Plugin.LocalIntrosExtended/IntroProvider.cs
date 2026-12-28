@@ -10,6 +10,7 @@ using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Library;
 using MediaBrowser.Controller.Entities.TV;
 using MediaBrowser.Controller.Entities.Movies;
+using MediaBrowser.Model.Entities;
 using Microsoft.Extensions.Logging;
 
 namespace Jellyfin.Plugin.LocalIntrosExtended;
@@ -91,6 +92,23 @@ public class IntroProvider : IIntroProvider
         }
     }
 
+    private static HashSet<IntroAudioFormat> GetAudioFormats(BaseItem item)
+    {
+        var formats = new HashSet<IntroAudioFormat>();
+        foreach (var stream in BaseItem.MediaSourceManager.GetMediaStreams(item.Id))
+        {
+            if (stream.Type != MediaStreamType.Audio)
+                continue;
+
+            if (stream.AudioSpatialFormat == Data.Enums.AudioSpatialFormat.DolbyAtmos)
+                formats.Add(IntroAudioFormat.DolbyAtmos);
+            else if (stream.AudioSpatialFormat == Data.Enums.AudioSpatialFormat.DTSX)
+                formats.Add(IntroAudioFormat.DtsX);
+        }
+
+        return formats;
+    }
+
     private IEnumerable<IntroInfo> Local(BaseItem item, User user)
     {
         if (!File.Exists(introsPath) && !Directory.Exists(introsPath))
@@ -143,6 +161,9 @@ public class IntroProvider : IIntroProvider
                 continue;
 
             if (rule.LibraryIds.Any() && (libraryId == null || !rule.LibraryIds.Contains(libraryId.Value)))
+                continue;
+
+            if (rule.AudioFormats.Any() && !GetAudioFormats(item).Overlaps(rule.AudioFormats))
                 continue;
 
             if (rule.TargetType == IntroTargetType.MoviesOnly && item.GetBaseItemKind() != Data.Enums.BaseItemKind.Movie)

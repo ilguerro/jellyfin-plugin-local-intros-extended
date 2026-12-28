@@ -29,6 +29,12 @@ public enum IntroTargetType
     EpisodesOnly = 2
 }
 
+public enum IntroAudioFormat
+{
+    DolbyAtmos = 0,
+    DtsX = 1
+}
+
 public enum CurrentDateRepeatRangeType
 {
     None,
@@ -52,6 +58,7 @@ public class IntroRule
     public List<string> Studios { get; set; } = new List<string>();
     public List<Guid> UserIds { get; set; } = new List<Guid>();
     public List<Guid> LibraryIds { get; set; } = new List<Guid>();
+    public List<IntroAudioFormat> AudioFormats { get; set; } = new List<IntroAudioFormat>();
     public IntroTargetType TargetType { get; set; } = IntroTargetType.All;
 
     // Date conditions (Current Date)
