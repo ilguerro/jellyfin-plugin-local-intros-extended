@@ -35,6 +35,7 @@
   * **Libraries**: Restrict intros to specific libraries (e.g., dedicated bumpers for Classic Movies, kid-friendly bumpers for Animations).
   * **Users**: Target specific user accounts.
   * **Genres & Studios**: Match against genres (Action, Horror, etc.) or studios (Pixar, Marvel, Warner Bros, etc.).
+  * **Audio Formats**: Match media with a Dolby Atmos or DTS:X track, e.g. to play an Atmos demo clip only before Atmos movies.
   * **Includes & Excludes Tags**: Whitelist or blacklist specific tags (e.g. tag a movie with `nointro` to skip intros).
   * **Current Date / Seasonal Ranges**: Trigger seasonal intros (Halloween, Christmas, summer) with optional Weekly, Monthly, or Yearly repeat schedules.
   * **Media Release Date Ranges**: Match movies by release year/date (e.g. vintage theater bumpers for 80s & 90s cinema).
