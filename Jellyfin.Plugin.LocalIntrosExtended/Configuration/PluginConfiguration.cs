@@ -44,6 +44,7 @@ public class IntroRule
     public List<Guid> IntroIds { get; set; } = new List<Guid>();
     public int Frequency { get; set; } = 100; // 0-100%
     public bool PlayAllIntros { get; set; } = false; // false = play one random, true = play all sequentially
+    public bool ContinueAfterMatch { get; set; } = false; // true = keep evaluating the rules below and append their intros
 
     // Conditions
     public List<string> Genres { get; set; } = new List<string>();

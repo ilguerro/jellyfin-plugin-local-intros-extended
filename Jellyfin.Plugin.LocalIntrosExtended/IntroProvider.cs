@@ -123,6 +123,9 @@ public class IntroProvider : IIntroProvider
         var (tags, genres, studios, now, premiereDate) = GetCriteriaList(item);
         var libraryId = GetLibraryId(item);
 
+        // Intros of the matched rules, in playback order
+        var intros = new List<IntroInfo>();
+
         foreach (var rule in LocalIntrosPlugin.Instance.Configuration.Rules)
         {
             // 1. Check conditions (AND logic)
@@ -185,7 +188,9 @@ public class IntroProvider : IIntroProvider
                     {
                         var introNames = string.Join(", ", list.Select(x => x.ItemId.HasValue && libraryResults.ContainsKey(x.ItemId.Value) ? libraryResults[x.ItemId.Value].Name : "Unknown"));
                         logger.LogInformation($"[LocalIntrosExtended] User: '{user?.Username ?? "Unknown"}', Media: '{item.Name}' -> Matched Rule: '{rule.Name}' -> Playing Intros (Play All): [{introNames}]");
-                        return list;
+                        intros.AddRange(list);
+                        if (!rule.ContinueAfterMatch)
+                            return intros;
                     }
                 }
                 else
@@ -196,12 +201,14 @@ public class IntroProvider : IIntroProvider
                     {
                         var selectedItem = libraryResults[selectedId];
                         logger.LogInformation($"[LocalIntrosExtended] User: '{user?.Username ?? "Unknown"}', Media: '{item.Name}' -> Matched Rule: '{rule.Name}' -> Playing Intro (Random): '{selectedItem.Name}'");
-                        return new[] { new IntroInfo { Path = selectedItem.Path, ItemId = selectedItem.Id } };
+                        intros.Add(new IntroInfo { Path = selectedItem.Path, ItemId = selectedItem.Id });
+                        if (!rule.ContinueAfterMatch)
+                            return intros;
                     }
                 }
             }
         }
 
-        return Enumerable.Empty<IntroInfo>();
+        return intros;
     }
 }

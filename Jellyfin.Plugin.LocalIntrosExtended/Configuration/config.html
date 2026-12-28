@@ -91,6 +91,16 @@
                                     <option value="true">All selected videos</option>
                                 </select>
                             </div>
+                            <div class="inputContainer" style="flex: 1; min-width: 200px; margin: 0;">
+                                <label class="inputLabel inputLabelUnfocused" for="continueSelection">After This Rule
+                                    <span
+                                        style="font-size: 0.85em; font-weight: normal; opacity: 0.6; margin-left: 0.5em;">(What
+                                        to do once it has matched)</span></label>
+                                <select id="continueSelection" is="emby-select">
+                                    <option value="false">Stop</option>
+                                    <option value="true">Continue with the next rules</option>
+                                </select>
+                            </div>
                         </div>
 
                         <!-- Row 3: Freq & Target -->
@@ -472,6 +482,7 @@
                     $('#ruleName').val('');
                     $('#videoSelection').val([]);
                     $('#playModeSelection').val("false");
+                    $('#continueSelection').val("false");
                     $('#ruleFrequency').val(100);
                     $('#targetTypeSelection').val("All");
                     $('#userSelection').val([]);
@@ -499,6 +510,7 @@
                     $('#ruleName').val(rule.Name);
                     $('#videoSelection').val(rule.IntroIds || []);
                     $('#playModeSelection').val((rule.PlayAllIntros ?? false).toString());
+                    $('#continueSelection').val((rule.ContinueAfterMatch ?? false).toString());
                     $('#ruleFrequency').val(rule.Frequency ?? 100);
 
                     // Bind TargetType & DateRepeatType to their string representations
@@ -590,6 +602,7 @@
                             introNames = "<i>No intros selected</i>";
                         } else {
                             var modeLabel = rule.PlayAllIntros ? "Play All" : "Randomize";
+                            if (rule.ContinueAfterMatch) modeLabel += ", then continue";
                             introNames = introNames + "<br/><span style='font-size:0.85em; opacity:0.65; display:inline-block; margin-top:4px;'><b>Mode:</b> " + modeLabel + "</span>";
                         }
 
@@ -734,6 +747,7 @@
                         Name: ruleName,
                         IntroIds: $('#videoSelection').val() || [],
                         PlayAllIntros: $('#playModeSelection').val() === "true",
+                        ContinueAfterMatch: $('#continueSelection').val() === "true",
                         Frequency: parseInt($('#ruleFrequency').val() || "100", 10),
                         TargetType: $('#targetTypeSelection').val() || "All",
                         Genres: $('#genreSelection').val() || [],

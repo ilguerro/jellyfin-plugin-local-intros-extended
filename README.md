@@ -30,6 +30,7 @@
 * **Sequential Evaluation (First-Match-Wins)**: Rules are evaluated sequentially from top to bottom. The first rule whose criteria match is applied. Order rules easily using the ▲ and ▼ buttons in the UI.
 * **Frequency Chance (0-100%)**: Set a percentage probability for each rule. If a rule's conditions match, this roll determines whether it plays. If the roll fails, evaluation seamlessly moves on to subsequent rules.
 * **Random vs Sequence Playback**: Choose whether a rule plays one random video from its assigned intro list or plays all selected intros in sequence.
+* **Chaining Rules**: By default evaluation stops at the first matching rule. Set a rule to *Continue with the next rules* to append the intros of later matching rules, e.g. one random studio logo followed by one random trailer.
 * **Combinable Conditions**:
   * **Libraries**: Restrict intros to specific libraries (e.g., dedicated bumpers for Classic Movies, kid-friendly bumpers for Animations).
   * **Users**: Target specific user accounts.
